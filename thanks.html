@@ -82,8 +82,11 @@
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        const CLAIM_URL = 'https://aiverdict-license.raym0nd.com/claim';
         const sessionId = new URLSearchParams(location.search).get('session_id');
+        // Stripe sandbox purchases (cs_test_...) are handled by the development Worker.
+        const CLAIM_URL = sessionId && sessionId.startsWith('cs_test_')
+            ? 'https://ai-verdict-auth.raylin88.workers.dev/claim'
+            : 'https://aiverdict-license.raym0nd.com/claim';
 
         function show(id) {
             for (const el of ['loading', 'success', 'error']) {
