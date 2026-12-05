@@ -7,6 +7,44 @@
     <meta name="robots" content="noindex">
     <!-- The URL holds the purchase's session ID: don't send it to other sites -->
     <meta name="referrer" content="no-referrer">
+
+    <!-- Runs before analytics load: take the purchase's session ID out of the address bar so GA4
+         and Clarity never record it (anyone holding it could open this page and see the key).
+         It is kept for this browser tab only, so reloading the page still works. -->
+    <script>
+        (function () {
+            var KEY = 'aiv_checkout_session';
+            var id = new URLSearchParams(location.search).get('session_id');
+            try {
+                if (id) sessionStorage.setItem(KEY, id);
+                else id = sessionStorage.getItem(KEY);
+            } catch (e) { /* storage blocked: the ID still works for this page view */ }
+            if (location.search) history.replaceState(null, '', location.pathname);
+            window.AIV_SESSION_ID = id;
+        })();
+    </script>
+
+    <!-- Microsoft Clarity (the license key and email are masked with data-clarity-mask) -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "wmemi8b4lp");
+    </script>
+
+    <!-- Google Analytics, with a clean address (no session ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K0Q7H609K9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-K0Q7H609K9', {
+            page_location: location.origin + location.pathname,
+            // Stripe's checkout address contains the session ID: keep only the site name
+            page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+        });
+    </script>
     <title>Thank you - AI Verdict Pro</title>
     <link rel="icon" type="image/png" href="icon-128.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -45,17 +83,17 @@
                     Pro</span>!</h1>
             <p class="text-slate-400 mb-6">Here is your license key. Save it somewhere safe.</p>
             <div class="flex items-center gap-2 bg-slate-900 rounded-xl p-3 mb-2">
-                <code id="key" class="flex-1 text-left text-emerald-400 font-mono text-sm break-all"></code>
+                <code id="key" data-clarity-mask="true" class="flex-1 text-left text-emerald-400 font-mono text-sm break-all"></code>
                 <button id="copy" type="button"
                     class="shrink-0 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-bold shadow-lg transition-all">Copy</button>
             </div>
-            <p id="email" class="text-xs text-slate-500 mb-6"></p>
+            <p id="email" data-clarity-mask="true" class="text-xs text-slate-500 mb-6"></p>
             <ol class="text-left text-slate-300 text-sm space-y-2 list-decimal list-inside mb-6">
                 <li>Open the AI Verdict extension.</li>
                 <li>Go to <strong>Settings</strong>.</li>
                 <li>Paste the key and click <strong>Activate</strong>.</li>
             </ol>
-            <p class="text-xs text-slate-500">You can reopen this page any time to see your key again.
+            <p class="text-xs text-slate-500">Save the key now, or keep the email we sent you.
                 Lost it? Email <a href="mailto:aiverdict@proton.me" class="text-blue-400">aiverdict@proton.me</a>
                 with your receipt.</p>
         </div>
@@ -82,7 +120,7 @@
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        const sessionId = new URLSearchParams(location.search).get('session_id');
+        const sessionId = window.AIV_SESSION_ID;
         // Stripe sandbox purchases (cs_test_...) are handled by the development Worker.
         const CLAIM_URL = sessionId && sessionId.startsWith('cs_test_')
             ? 'https://ai-verdict-auth.raylin88.workers.dev/claim'
@@ -122,6 +160,26 @@
                 document.getElementById('email').textContent = `We've also emailed it to ${data.email}.`;
             }
             show('success');
+            recordPurchase();
+        }
+
+        // GA4 purchase event, once per purchase (reloads don't count again). Sandbox purchases
+        // aren't counted. The transaction ID is a hash, never the session ID itself.
+        async function recordPurchase() {
+            if (!sessionId || sessionId.startsWith('cs_test_') || typeof gtag !== 'function') return;
+            try {
+                const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sessionId));
+                const txId = [...new Uint8Array(digest)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+                const sentKey = 'aiv_purchase_sent_' + txId;
+                if (localStorage.getItem(sentKey)) return;
+                gtag('event', 'purchase', {
+                    transaction_id: txId,
+                    value: 39.99,
+                    currency: 'USD',
+                    items: [{ item_id: 'ai-verdict-pro', item_name: 'AI Verdict Pro', price: 39.99, quantity: 1 }]
+                });
+                localStorage.setItem(sentKey, '1');
+            } catch (e) { /* analytics must never break the page */ }
         }
 
         document.getElementById('retry').addEventListener('click', claim);

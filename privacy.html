@@ -91,14 +91,14 @@
 
     <main class="max-w-4xl mx-auto px-6 pt-32 pb-16">
         <h1 class="text-4xl font-bold mb-4">Privacy Policy</h1>
-        <p class="text-sm text-slate-500 mb-8">Last updated: May 15, 2026</p>
+        <p class="text-sm text-slate-500 mb-8">Last updated: December 6, 2026</p>
 
         <div class="space-y-10 text-slate-300 leading-relaxed">
 
             <section>
                 <h2 class="text-2xl font-bold mb-4 text-white">1. Overview</h2>
                 <p class="mb-4">AI Verdict (the "Extension") is committed to protecting your privacy. This policy explains how the Extension handles information when you use it.</p>
-                <p class="mb-4 font-semibold text-blue-400">The Extension is designed with a "Local-First" philosophy. We do not collect, store, or transmit your personal data, API keys, or AI conversations to any external servers owned or operated by AI Verdict.</p>
+                <p class="mb-4 font-semibold text-blue-400">The Extension is designed with a "Local-First" philosophy. We do not collect, store, or transmit your personal data, API keys, or AI conversations to any external servers owned or operated by AI Verdict. The only exception is the license check for Pro users, described in Section 4.</p>
             </section>
 
             <section>
@@ -126,18 +126,19 @@
 
             <section>
                 <h2 class="text-2xl font-bold mb-4 text-white">4. Payment Processing (Pro Version)</h2>
-                <p class="mb-4">If you choose to purchase AI Verdict Pro, all payments are securely processed by our Merchant of Record, <strong class="text-white">Lemon Squeezy</strong>. AI Verdict does not collect, process, or store your credit card information, billing address, or any other financial details. Lemon Squeezy handles these transactions in accordance with their own privacy and security policies.</p>
-                <p class="mb-4">To verify your Pro license status, the Extension may communicate with a license validation service using only your license key. No personal information is transmitted beyond what is necessary to validate the license.</p>
+                <p class="mb-4">Purchases of AI Verdict Pro are processed by our Merchant of Record, <strong class="text-white">Stripe</strong> (earlier purchases were processed by Lemon Squeezy). Stripe handles payment, billing and tax under its own <a href="https://stripe.com/privacy" target="_blank" rel="noopener" class="text-blue-400 hover:underline">privacy policy</a>. AI Verdict never sees or stores your card details or billing address.</p>
+                <p class="mb-4">We keep your email address and license key so we can send you your key and help you if you lose it. When you activate Pro, the Extension sends your license key and a randomly generated device ID to our license server, which keeps a list of your activated devices to apply the device limit. No prompts, conversations or browsing data are sent.</p>
+                <p class="mb-4">This data is stored with our hosting and email service providers, is never sold or used for marketing, and is kept while your license is valid. Email us to receive a copy of it or to have it deleted.</p>
             </section>
 
             <section>
                 <h2 class="text-2xl font-bold mb-4 text-white">5. Website Analytics (This Landing Page Only)</h2>
-                <p class="mb-4">While the AI Verdict Extension itself collects no data, our promotional website uses analytics tools to help us understand visitor traffic and improve our marketing:</p>
+                <p class="mb-4">While the AI Verdict Extension itself collects no usage or browsing data, our promotional website uses analytics tools to help us understand visitor traffic and improve our marketing:</p>
                 <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-400">
                     <li><strong class="text-slate-300">Google Analytics 4:</strong> Collects anonymous usage data such as pages visited, session duration, and general interaction metrics. Uses cookies to track sessions.</li>
                     <li><strong class="text-slate-300">Microsoft Clarity:</strong> Collects anonymous heatmap and session data to help us understand how visitors interact with the page. Uses cookies.</li>
                 </ul>
-                <p class="mb-4 text-blue-400 font-semibold">This tracking applies only to this website, not to your use of the Browser Extension. The Extension remains completely local and private.</p>
+                <p class="mb-4 text-blue-400 font-semibold">This tracking applies only to this website, not to your use of the Browser Extension. Your prompts and AI conversations stay on your device.</p>
                 <p class="mb-4 text-slate-400">You can opt out of Google Analytics tracking via <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" class="text-blue-400 hover:underline">Google's opt-out browser add-on</a>. You can opt out of Microsoft Clarity via <a href="https://clarity.microsoft.com/optout" target="_blank" rel="noopener" class="text-blue-400 hover:underline">Microsoft's opt-out page</a>.</p>
             </section>
 
@@ -149,12 +150,12 @@
 
             <section>
                 <h2 class="text-2xl font-bold mb-4 text-white">7. Your Rights (GDPR and CCPA)</h2>
-                <p class="mb-4">Because AI Verdict does not collect or store your personal data on our servers, there is very little personal information for us to provide, correct, or delete on your behalf. However, your rights include:</p>
+                <p class="mb-4">AI Verdict stores very little personal data: only the license details of Pro buyers (Section 4). Your rights include:</p>
                 <ul class="list-disc pl-6 space-y-3 mb-4 text-slate-400">
-                    <li><strong class="text-slate-300">Right to Access and Deletion:</strong> The only data AI Verdict stores is your local Extension settings in <code class="text-blue-400 text-xs bg-slate-800 px-1.5 py-0.5 rounded">chrome.storage.local</code>. You can view and delete this at any time by uninstalling the Extension or going to your browser's extension settings and clearing the Extension's storage.</li>
+                    <li><strong class="text-slate-300">Right to Access and Deletion:</strong> The only data AI Verdict stores is your local Extension settings in <code class="text-blue-400 text-xs bg-slate-800 px-1.5 py-0.5 rounded">chrome.storage.local</code>. You can view and delete this at any time by uninstalling the Extension or going to your browser's extension settings and clearing the Extension's storage. If you bought Pro, email us for a copy of your license details or to delete them (deleting them ends your Pro license).</li>
                     <li><strong class="text-slate-300">Right to Opt-Out of Data Sale:</strong> AI Verdict does not sell personal data. There is no opt-out required because no sale occurs.</li>
-                    <li><strong class="text-slate-300">California Residents (CCPA):</strong> We do not sell, share, or disclose personal information to third parties for commercial purposes. The only third-party data sharing is through Lemon Squeezy for payment processing (Section 4), which is a service provider relationship, not a sale.</li>
-                    <li><strong class="text-slate-300">EU / EEA Residents (GDPR):</strong> No personal data is transmitted to AI Verdict servers. The legal basis for processing your local Extension settings is your consent via installing the Extension. You may withdraw this consent by uninstalling the Extension at any time.</li>
+                    <li><strong class="text-slate-300">California Residents (CCPA):</strong> We do not sell, share, or disclose personal information to third parties for commercial purposes. The only third-party data sharing is with our payment, hosting and email service providers for Pro purchases (Section 4), which is a service provider relationship, not a sale.</li>
+                    <li><strong class="text-slate-300">EU / EEA Residents (GDPR):</strong> The legal basis for processing your local Extension settings is your consent via installing the Extension; you may withdraw it by uninstalling the Extension at any time. For Pro buyers, the legal basis for processing your email address, license key and device IDs is the performance of our contract with you (delivering and checking your license).</li>
                     <li><strong class="text-slate-300">Website Analytics Opt-Out:</strong> See Section 5 for how to opt out of Google Analytics and Microsoft Clarity tracking on this website.</li>
                 </ul>
                 <p class="mb-4">To exercise any rights or ask questions, contact us at <a href="mailto:aiverdict@proton.me" class="text-blue-400 hover:underline">aiverdict@proton.me</a>.</p>
